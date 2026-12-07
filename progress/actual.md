@@ -1,6 +1,6 @@
 # Sesión activa
 
-- 2026-11-07. Agente principal alternó a Revisor para cerrar F5: APROBADO técnico propio, init completo 0, 30/30, UI/build. Sin auditor independiente. Evidencia en revision_F5.md.
-- Rol actual Líder: usuario autoriza commits y pushes F5/F6 y rama whatsapp. Código F5 ya en c609c4f y origin/main; se conserva historia y arnes.md existente. F5 hecha, cierre documental pendiente de commit/publicación.
-- F6 pendiente con alcance aprobado; comenzar en rama whatsapp después de publicación F5. Sin secretos ni datos habituales modificados.
-- Excepción explícita para primeros pushes consultada; pendiente de respuesta. Lint/typecheck NO CONFIGURADO.
+- 2026-11-08. F5 terminada: revisión técnica aprobada, 30/30, UI/build; cierre db5b3b7 ya está en origin/main (push respondió Everything up-to-date). Autorrevisión, no auditor independiente.
+- Usuario autoriza expresamente excepción de primeros pushes y todos los commits/pushes F5/F6. Rama activa whatsapp, HEAD db5b3b7.
+- Líder registra F6 aprobada y en_curso. Implementación de WhatsApp Cloud API oficial; webhook firmado, deduplicación Mongo de huellas por siete días, envíos de texto/plantillas solo internos. Sin agente conversacional ni vinculación financiera.
+- Próximo paso: suite unitaria/API aislada, init completo, documentación/revisión y push de rama whatsapp; luego barrera estricta. Secretos siempre externos.
