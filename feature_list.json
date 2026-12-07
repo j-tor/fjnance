@@ -1,6 +1,6 @@
 {
   "proyecto": "fjnance",
-  "siguiente_id": "F7",
+  "siguiente_id": "F8",
   "ids_retirados": [],
   "reglas": {
     "una_feature_activa": true,
@@ -18,10 +18,40 @@
   },
   "features": [
     {
+      "id": "F7",
+      "titulo": "Rediseñar la UI con estilo móvil oscuro/pastel (referencia Figma), responsive para teléfono y escritorio",
+      "estado": "propuesta",
+      "aprobacion_usuario": "",
+      "criterios": [
+        "Sistema de diseño en CSS: tema oscuro navy con paneles claros redondeados, tarjetas pastel (lavanda, durazno, azul, rosa), tipografía Mulish, botones y chips redondeados; sin nuevas dependencias.",
+        "Teléfono (<768px): barra inferior fija con Inicio, Movimientos, botón central + (nuevo gasto), Presupuesto/Ahorros y Perfil; encabezado con saludo.",
+        "Escritorio (>=1024px): barra lateral oscura, contenido en rejilla multicolumna; tablet intermedio sin desbordes horizontales.",
+        "Inicio: tarjeta de saldo, accesos rápidos, plan financiero (ahorros) y recordatorios de suscripciones; Movimientos: tabs Día/Semana/Mes/Año, tarjetas Gastos/Ingresos y lista por fecha; Ahorros/Cuentas: anillo de progreso y tarjetas por categoría; Acceso y formularios con teclado/campos al estilo de la referencia.",
+        "Se conservan rutas, hashes, contratos de API, textos accesibles y flujos existentes.",
+        "Pruebas: verificación UI en Edge/Chromium con perfil temporal a 375px y 1280px (sin scroll horizontal, navegación, formularios) más init completo con código 0; lint/typecheck NO CONFIGURADO registrado."
+      ],
+      "archivos": [
+        "frontend/src/styles.css",
+        "frontend/src/main.jsx",
+        "frontend/src/pages/*.jsx",
+        "frontend/src/components/*.jsx",
+        "frontend/index.html",
+        "backend/test/ui-*.test.js",
+        "progress/impl_F7.md",
+        "progress/revision_F7.md"
+      ],
+      "fuera_de_alcance": [
+        "Cambios de backend, API, datos o esquemas; nuevas funciones financieras (transferir, escanear); dependencias nuevas; commit o push."
+      ],
+      "dependencias": [
+        "Iniciar tras cerrar F6 (solo una feature en_curso)."
+      ]
+    },
+    {
       "id": "F6",
       "titulo": "Preparar integración con WhatsApp Cloud API oficial de Meta",
-      "estado": "pendiente",
-      "aprobacion_usuario": "2026-11-07: usuario ordena terminar revisión F5 y push, crear rama whatsapp y realizar F6 y su push; autoriza alcance propuesto, commits necesarios y rama. Excepción de primer push pendiente de confirmación separada.",
+      "estado": "en_curso",
+      "aprobacion_usuario": "2026-11-08: usuario autoriza ambos pushes y commits y concede la excepción del arnés; confirma todo. F6 se implementa en rama whatsapp.",
       "criterios": [
         "Integración opcional, desactivada sin configuración y sin dependencias nuevas; secretos suministrados externamente sin modificar archivos .env ni variantes.",
         "Webhook GET verifica token y devuelve challenge; POST verifica HMAC SHA-256 sobre cuerpo original, limita tamaño, valida estructura y rechaza firmas inválidas antes de procesar eventos.",
@@ -50,6 +80,10 @@
       ],
       "dependencias": [
         "Iniciar en rama whatsapp después de cerrar y publicar F5."
+      ],
+      "plan": [
+        "Integración Cloud API opcional, webhook firmado y deduplicación sin guardar contenido privado; cliente de envíos internos.",
+        "Pruebas automáticas contra Meta simulada y suite completa en Docker."
       ]
     },
     {

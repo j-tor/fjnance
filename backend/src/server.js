@@ -8,6 +8,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID, randomBytes} from 'node:crypto';
 import {CATEGORIES, METHODS, parseAmount, validateExpense, nextSubscriptionDate, localDate} from '../../shared/finance.js';
+import {configuracionWhatsApp, verificarFirmaWhatsApp, recibirEventoWhatsApp} from './whatsapp.js';
 
 const MAX_FILE = 5 * 1024 * 1024;
 const types = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
@@ -47,7 +48,9 @@ function subscriptionFrom(input, id = randomUUID()) {
   return {id, name: input.name.trim(), amount, day: input.day, active: input.active};
 }
 export async function createApp({mongoUri = process.env.MONGODB_URI, mongoDatabase = process.env.MONGODB_DATABASE} = {}) {
+  const whatsapp = configuracionWhatsApp();
   const persistencia = await abrirMongo({uri: mongoUri, nombre: mongoDatabase, inicial: {initialCapital: 0, expenses: [], subscriptions: []}});
+  if (whatsapp) await persistencia.db.collection('whatsapp_eventos').createIndex({recibido: 1}, {expireAfterSeconds: 604800});
   const usuarios = crearUsuarios(persistencia.db);
   const segura = process.env.SESSION_SECURE === 'true';
   let queue = Promise.resolve();
@@ -55,6 +58,26 @@ export async function createApp({mongoUri = process.env.MONGODB_URI, mongoDataba
     const send = (code, value) => {res.writeHead(code, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}); res.end(JSON.stringify(value));};
     try {
       const url = new URL(req.url, 'http://localhost');
+      if (url.pathname === '/webhooks/whatsapp') {
+        if (!whatsapp) throw fail('Webhook no configurado.', 404);
+        if (req.method === 'GET') {
+          const modo = url.searchParams.get('hub.mode');
+          const token = url.searchParams.get('hub.verify_token');
+          const reto = url.searchParams.get('hub.challenge');
+          if (modo !== 'subscribe' || token !== whatsapp.verifyToken || !reto || reto.length > 256) throw fail('Verificación de webhook inválida.', 403);
+          res.writeHead(200, {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}); return res.end(reto);
+        }
+        if (req.method === 'POST') {
+          const partes=[]; let tamano=0;
+          for await (const parte of req) {tamano+=parte.length; if(tamano>262144) throw fail('Evento demasiado grande.',413); partes.push(parte);}
+          const bruto=Buffer.concat(partes);
+          if (!verificarFirmaWhatsApp(bruto, req.headers['x-hub-signature-256'], whatsapp.appSecret)) throw fail('Firma de webhook inválida.', 401);
+          let evento; try {evento=JSON.parse(bruto.toString('utf8'));} catch {throw fail('JSON inválido.');}
+          const resultado=await recibirEventoWhatsApp({db:persistencia.db, numeroId:whatsapp.phoneNumberId, evento});
+          return send(200, resultado);
+        }
+        throw fail('Método no permitido.', 405);
+      }
       if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) throw fail('Host no permitido.',403);
       if (['POST','PUT','PATCH','DELETE'].includes(req.method)) {
         const allowed = [`http://${req.headers.host}`, 'http://127.0.0.1:5173', 'http://localhost:5173'];

@@ -5160,6 +5160,109 @@
           }
         }
       }
+    },
+    "/webhooks/whatsapp": {
+      "get": {
+        "summary": "Verificar suscripción del webhook de WhatsApp",
+        "description": "Ruta pública de Meta; requiere WHATSAPP_HABILITADO y configuración externa. No utiliza sesión de usuario.",
+        "parameters": [
+          {
+            "name": "hub.mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "subscribe"
+              ]
+            }
+          },
+          {
+            "name": "hub.verify_token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hub.challenge",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Desafío devuelto en texto plano."
+          },
+          "403": {
+            "description": "Token o desafío inválido."
+          },
+          "404": {
+            "description": "WhatsApp no está configurado."
+          }
+        }
+      },
+      "post": {
+        "summary": "Recibir evento firmado de WhatsApp",
+        "description": "Valida X-Hub-Signature-256 sobre el cuerpo original; deduplica IDs por siete días sin conservar el mensaje.",
+        "parameters": [
+          {
+            "name": "X-Hub-Signature-256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sha256=[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "object",
+                  "entry"
+                ],
+                "properties": {
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "whatsapp_business_account"
+                    ]
+                  },
+                  "entry": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Evento aceptado; indica cantidad de mensajes nuevos."
+          },
+          "401": {
+            "description": "Firma inválida."
+          },
+          "404": {
+            "description": "WhatsApp no está configurado."
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB."
+          }
+        }
+      }
     }
   },
   "components": {
