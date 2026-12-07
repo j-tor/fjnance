@@ -49,3 +49,125 @@ nav a:hover{background:#edf0f2}
 @media(max-width:760px){.perfil-sidebar{margin-top:18px;padding-top:10px;display:flex;align-items:center;gap:10px}.perfil-sidebar>a{flex:1;min-width:0}.perfil-sidebar .text-button{padding:8px}.perfil-sidebar .avatar-perfil{width:32px;height:32px}.resumen-fondos{grid-template-columns:1fr;gap:20px;padding:20px 0}.resumen-fondos>div{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.resumen-fondos span{margin:0}.resumen-fondos strong{font-size:24px}.resumen-fondos a{flex-basis:100%;margin:0}.acciones-seccion{align-items:stretch;flex-direction:column}.acciones-seccion>.primary,.acciones-seccion>.secondary{width:100%}.section-heading{flex-wrap:wrap;gap:14px}.fila-cuenta{align-items:flex-start}.saldo-cuenta{text-align:left;flex-basis:100%}.fila-cuenta .row-actions{justify-content:flex-start}.acciones-ahorro{align-items:stretch;flex-direction:column}.progreso-meta strong{font-size:28px}.meta-plazo{flex-wrap:wrap}.detalle-objetivo .form-actions{flex-wrap:wrap}.detalle-objetivo .form-actions button{flex:1;white-space:nowrap}.pestanas button{padding:10px}.perfil-panel{margin-top:0}}
 
 .gestion-categorias{margin:32px 0;padding:28px 0;border-top:1px solid #d7dfea;border-bottom:1px solid #d7dfea}.gestion-categorias>form,.fila-categoria{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.gestion-categorias label{flex:1;min-width:160px}.fila-categoria{padding-bottom:12px}.gestion-categorias>p{margin-top:10px}
+
+/* Tema tarjetas: fondo oscuro, tarjetas pastel, esquinas amplias y botones en píldora. */
+:root{--navy:#06141d;--ink:#06141d;--muted:#5d6670;--blue:#06141d;--green:#1f9d63;--pink:#d6334f;--superficie:#f4f5f8;--fila:#f3f4f6;--lavanda:#dedcf6;--durazno:#f8dccf;--cielo:#d6e4f2;--morado:#bdbcf0;background:var(--superficie);color:var(--ink)}
+body{background:var(--superficie)}
+a{color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid #6a68d8;outline-offset:3px}
+::selection{background:var(--lavanda)}
+h1{font-size:30px;letter-spacing:-.03em}
+.sidebar{background:var(--ink);color:#fff;border-radius:0 28px 28px 0;padding:36px 20px}
+.brand{color:#fff}
+.brand-mark{background:var(--lavanda);color:var(--ink);border-radius:14px}
+.sidebar-caption{color:#8d9aa5}
+nav a{color:#b9c3cc;border-radius:14px;font-weight:400}
+nav a:hover{background:#12262f;color:#fff}
+nav a[aria-current="page"]{background:#fff;color:var(--ink);font-weight:700}
+.sidebar-bottom{color:#8d9aa5}
+.perfil-sidebar{border-top-color:#1b303a}
+.perfil-sidebar>a,.identidad-perfil strong{color:#fff}
+.identidad-perfil small{color:#8d9aa5}
+.perfil-sidebar a[aria-current=page] small{color:var(--lavanda)}
+.avatar-perfil{background:var(--lavanda);color:var(--ink)}
+.perfil-sidebar .text-button{color:#b9c3cc}
+.topbar{border-bottom:0;height:80px}
+.cuenta-barra span{background:#fff;padding:8px 16px;border-radius:999px;font-weight:700;color:var(--ink)}
+.page-heading{margin:10px 0 26px}
+.primary,.secondary{border-radius:999px;padding:13px 24px}
+.primary{background:var(--ink);color:#fff}
+.primary:hover{background:#1c3340}
+.secondary{border:0;background:var(--fila);color:var(--ink)}
+.secondary:hover{background:#e3e6ec}
+.danger-button{background:#c42a4a}
+.danger-button:hover{background:#9d2039}
+.text-button{color:var(--ink);font-weight:700}
+.period input{border:0;border-radius:12px;background:#fff}
+input,select{border:1px solid #d9dde4;border-radius:12px;background:#fff;color:var(--ink);caret-color:var(--ink)}
+input:focus,select:focus{border-color:var(--ink)}
+.file-input{border-color:#b9bfc9;border-radius:16px}
+.icon-button{background:var(--fila);border-radius:50%}
+dialog{border-radius:28px;padding:28px}
+dialog::backdrop{background:#06141d99}
+.error{border-radius:14px}
+.notice{margin:12px 0 22px}
+
+/* Tarjetas de saldo */
+.balances{gap:18px}
+.balance{position:relative;overflow:hidden;border-radius:24px;padding:28px;min-height:190px;isolation:isolate}
+.balance::before,.balance::after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.balance::before{width:190px;height:190px;right:-50px;top:-60px;background:#ffffff1f}
+.balance::after{width:130px;height:130px;right:60px;bottom:-70px;background:#ffffff14}
+.capital{background:linear-gradient(135deg,#0d2a3a,#06141d);color:#fff}
+.credit{background:var(--durazno);color:var(--ink)}
+.credit::before,.credit::after{background:#ffffff66}
+.credit .balance-label svg{color:#c4482d}
+.credit .balance-footer{color:#5b4a42}
+.balance-value{font-size:38px;font-weight:700}
+.balance-footer button{background:#ffffff26;border-radius:999px;text-decoration:none;padding:8px 14px;font-weight:700}
+.balance-footer button:hover{background:#ffffff40}
+
+/* Resumen en tarjetas pastel */
+.resumen-fondos{border:0;padding:0;gap:18px;margin:20px 0 8px}
+.resumen-fondos>div{border-radius:22px;padding:22px 24px}
+.resumen-fondos>div:nth-child(1){background:var(--lavanda)}
+.resumen-fondos>div:nth-child(2){background:var(--cielo)}
+.resumen-fondos>div:nth-child(3){background:var(--durazno)}
+.resumen-fondos span{color:#4b525c}
+.resumen-fondos a{background:#ffffffb3;padding:6px 12px;border-radius:999px;font-size:12px}
+
+/* Paneles y listas */
+.panel{border-radius:24px;padding:28px}
+.section-heading h2{font-size:19px}
+progress{height:9px;border-radius:999px;background:var(--fila)}
+progress::-webkit-progress-bar{background:var(--fila);border-radius:999px}
+progress::-webkit-progress-value,progress::-moz-progress-bar{border-radius:999px}
+.summary-list>div{border:0;background:var(--fila);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.subscription,.fila-cuenta,.fila-tarjeta,.auditoria-lista li{border-top:0}
+.fila-cuenta{background:var(--fila);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+.fila-tarjeta{background:var(--lavanda);border-radius:22px;padding:24px;margin-bottom:16px}
+.fila-tarjeta:nth-child(even){background:var(--durazno)}
+.fila-tarjeta:nth-child(3n){background:var(--cielo)}
+.lista-tarjetas{gap:0 18px}
+.objetivo{background:var(--fila);border-radius:22px;padding:24px}
+.lista-objetivos{gap:18px}
+.objetivo h3 a{color:var(--ink)}
+.saldo-anterior{background:var(--cielo);border-radius:16px}
+.pestanas{background:var(--fila);border-radius:999px;padding:4px;display:inline-flex}
+.pestanas button{border:0;border-radius:999px;padding:10px 18px}
+.pestanas button.seleccionada{background:var(--ink);color:#fff}
+.gestion-categorias{border:0;background:var(--fila);border-radius:22px;padding:24px}
+.status-badge{border-radius:999px;padding:6px 12px}
+.status-badge.active{color:#14724a;background:#dbf3e7}
+.status-badge.paused{background:#e6e8ec}
+.method{color:#14724a;font-weight:700}
+.method.is-credit{color:#c4482d}
+.amount{font-weight:700}
+
+/* Tablas con filas tipo tarjeta */
+table{border-collapse:separate;border-spacing:0 10px}
+th{background:transparent;padding:4px 16px;font-size:12px}
+td{background:var(--fila);border:0;padding:18px 16px}
+td:first-child{border-radius:16px 0 0 16px}
+td:last-child{border-radius:0 16px 16px 0}
+.table-scroll{margin-top:12px}
+
+/* Acceso */
+.acceso-presentacion{background:linear-gradient(160deg,#0d2a3a,#06141d);position:relative;overflow:hidden;border-radius:0 36px 36px 0}
+.acceso-presentacion::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#dedcf61f;right:-160px;top:22%}
+.acceso-presentacion::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#f8dccf1a;right:40px;bottom:-110px}
+.acceso-presentacion>*{position:relative;z-index:1}
+.acceso-presentacion p{color:#c9d3dc}
+.acceso-formulario h2{font-weight:700}
+
+@media(max-width:1100px){.sidebar{border-radius:0 24px 24px 0}}
+@media(max-width:760px){
+.sidebar{border-radius:0 0 24px 24px}
+nav a{background:#12262f}
+.perfil-sidebar{border-top:0}
+.balance{min-height:0}
+.balance-value{font-size:32px}
+.acceso-presentacion{border-radius:0 0 28px 28px}
+.fila-tarjeta{padding:20px}
+.pestanas{display:flex;overflow:auto}
+}
